@@ -7,14 +7,14 @@ export function Navbar() {
   const [location] = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/80 backdrop-blur-md shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-[rgba(0,212,255,0.12)] bg-[rgba(6,13,24,0.85)] backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/">
           <div className="flex items-center gap-2.5 cursor-pointer group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:shadow-lg transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#00ff9d] flex items-center justify-center text-[#060d18] font-bold text-lg shadow-md glow-cyan group-hover:scale-105 transition-transform">
               T
             </div>
-            <span className="text-xl font-bold font-serif tracking-tight bg-gradient-to-r from-blue-700 via-teal-600 to-green-600 bg-clip-text text-transparent">
+            <span className="text-xl font-bold font-serif tracking-tight gradient-text">
               TAWANEDUQ
             </span>
           </div>
@@ -28,14 +28,14 @@ export function Navbar() {
             ...(isAuthenticated ? [{ href: "/history", label: "History" }] : []),
           ].map(({ href, label }) => (
             <Link key={href} href={href}>
-              <span className={`text-sm font-semibold transition-colors cursor-pointer relative ${
+              <span className={`text-sm font-semibold transition-all cursor-pointer relative ${
                 location === href
-                  ? "text-blue-700"
-                  : "text-slate-500 hover:text-blue-600"
+                  ? "text-[#00d4ff] text-glow-cyan"
+                  : "text-slate-400 hover:text-[#00d4ff]"
               }`}>
                 {label}
                 {location === href && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full" />
+                  <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-[#00d4ff] to-[#00ff9d] rounded-full glow-cyan" />
                 )}
               </span>
             </Link>
@@ -45,18 +45,18 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
             <>
-              <span className="text-sm text-slate-500 hidden sm:inline-block font-medium">
+              <span className="text-sm text-slate-400 hidden sm:inline-block font-medium">
                 Hello, {user?.name}
               </span>
               <Button
                 variant="outline"
                 onClick={logout}
-                className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                className="border-[rgba(0,212,255,0.3)] text-[#00d4ff] bg-transparent hover:bg-[rgba(0,212,255,0.08)] text-sm"
               >
                 Log Out
               </Button>
               <Link href="/test">
-                <Button className="bg-gradient-to-r from-blue-600 to-teal-500 text-white border-0 hover:opacity-90 shadow-md">
+                <Button className="btn-neon text-sm h-9 px-5 rounded-lg">
                   Take AI Test
                 </Button>
               </Link>
@@ -64,12 +64,12 @@ export function Navbar() {
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" className="hidden sm:inline-flex text-blue-700 hover:bg-blue-50">
+                <Button variant="ghost" className="hidden sm:inline-flex text-[#00d4ff] hover:bg-[rgba(0,212,255,0.08)] text-sm">
                   Log In
                 </Button>
               </Link>
               <Link href="/register">
-                <Button className="bg-gradient-to-r from-blue-600 to-teal-500 text-white border-0 hover:opacity-90 shadow-md">
+                <Button className="btn-neon text-sm h-9 px-5 rounded-lg">
                   Get Started
                 </Button>
               </Link>

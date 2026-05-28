@@ -7,38 +7,52 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
-    <motion.div
-      ref={ref}
+    <motion.div ref={ref}
       initial={{ opacity: 0, y: 44 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    >{children}</motion.div>
+  );
+}
+
+function ScaleIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  return (
+    <motion.div ref={ref}
+      initial={{ opacity: 0, scale: 0.88 }}
+      animate={inView ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    >{children}</motion.div>
   );
 }
 
 export default function About() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-[#060d18]">
       <Navbar />
 
       {/* Page Header */}
-      <section className="relative overflow-hidden gradient-hero py-20">
+      <section className="relative overflow-hidden gradient-hero py-24">
+        <div className="grid-bg absolute inset-0" />
         {[1,2,3,4,5].map(n => <div key={n} className={`bubble bubble-${n}`} />)}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[rgba(0,212,255,0.05)] blur-3xl" />
+        </div>
         <div className="container px-4 mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/60 text-blue-700 text-sm font-semibold tracking-wide backdrop-blur-sm border border-blue-100 mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(0,212,255,0.08)] text-[#00d4ff] text-sm font-semibold tracking-wide border border-[rgba(0,212,255,0.2)] mb-6 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse" />
               Our Story
             </span>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 text-blue-900">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 text-white">
               About <span className="gradient-text">TAWANEDUQ</span>
             </h1>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
               We believe every child has a unique brilliance. Our mission is to help parents find the environment where that brilliance can truly shine.
             </p>
           </motion.div>
@@ -47,18 +61,22 @@ export default function About() {
 
       <main className="flex-1">
         {/* Mission */}
-        <section className="py-20 bg-white">
-          <div className="container px-4 mx-auto max-w-4xl">
+        <section className="py-20 bg-[#060d18] relative">
+          <div className="grid-bg absolute inset-0 opacity-50" />
+          <div className="container px-4 mx-auto max-w-4xl relative z-10">
             <FadeUp>
-              <div className="prose prose-lg max-w-none text-slate-500 mb-0">
-                <h2 className="text-3xl font-serif font-bold text-blue-900 mb-4">
-                  The Indian Education Landscape is Overwhelming
+              <div className="glass-card rounded-2xl p-10 md:p-14">
+                <h2 className="text-3xl font-serif font-bold text-white mb-6">
+                  The Indian Education Landscape is <span className="gradient-text">Overwhelming</span>
                 </h2>
-                <p className="leading-relaxed">
+                <p className="text-slate-400 leading-relaxed mb-5">
                   Choosing a school in India is often a stressful process driven by rumors, prestige, and anxiety. Parents want what's best for their children, but "best" is highly subjective. What if your child is a natural artist, but is placed in an environment that only rewards rote memorization?
                 </p>
-                <p className="leading-relaxed">
-                  TAWANEDUQ was born from a simple realization: <strong className="text-blue-800">Education should fit the child, not the other way around.</strong>
+                <p className="text-slate-400 leading-relaxed">
+                  TAWANEDUQ was born from a simple realization:{" "}
+                  <span className="text-[#00d4ff] font-semibold text-glow-cyan">
+                    Education should fit the child, not the other way around.
+                  </span>
                 </p>
               </div>
             </FadeUp>
@@ -66,104 +84,27 @@ export default function About() {
         </section>
 
         {/* How we help */}
-        <section className="py-16 relative overflow-hidden">
-          <div className="absolute inset-0 gradient-hero opacity-60" />
+        <section className="py-16 bg-[#040b14] relative">
           <div className="container px-4 mx-auto max-w-4xl relative z-10">
             <FadeUp>
-              <h2 className="text-3xl font-serif font-bold text-blue-900 mb-10">How We Make a Difference</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {[
-                  {
-                    icon: "✦",
-                    title: "Discover Potential",
-                    desc: "Our engaging assessments uncover innate strengths rather than test acquired knowledge.",
-                    color: "from-blue-500 to-blue-600",
-                    bg: "bg-blue-50",
-                  },
-                  {
-                    icon: "✦",
-                    title: "Map to the Future",
-                    desc: "We translate your child's strengths into actionable professional inclinations.",
-                    color: "from-teal-500 to-teal-600",
-                    bg: "bg-teal-50",
-                  },
-                  {
-                    icon: "✦",
-                    title: "Curated Matching",
-                    desc: "Schools recommended based on proven track records, not just prestige — backed by real parent reviews.",
-                    color: "from-green-500 to-green-600",
-                    bg: "bg-green-50",
-                  },
-                ].map((item, i) => (
-                  <FadeUp key={i} delay={i * 0.12}>
-                    <div className={`${item.bg} rounded-2xl p-6 h-full border border-white shadow-sm`}>
-                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white text-lg font-bold mb-4 shadow-md`}>
-                        {item.icon}
-                      </div>
-                      <h3 className="font-bold text-blue-900 mb-2">{item.title}</h3>
-                      <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </FadeUp>
-                ))}
-              </div>
+              <h2 className="text-3xl font-serif font-bold text-white mb-10">How We Make a <span className="gradient-text">Difference</span></h2>
             </FadeUp>
-          </div>
-        </section>
-
-        {/* Leadership */}
-        <section className="py-24 bg-white relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-teal-100/50 blur-3xl" />
-            <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-blue-100/50 blur-3xl" />
-          </div>
-
-          <div className="container px-4 mx-auto max-w-4xl relative z-10">
-            <FadeUp>
-              <div className="text-center mb-16">
-                <span className="text-teal-600 font-semibold text-sm tracking-widest uppercase">The Team</span>
-                <h2 className="text-4xl font-serif font-bold mt-3 text-blue-900">Our Leadership</h2>
-              </div>
-            </FadeUp>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                {
-                  initials: "NS",
-                  name: "Neha Sharma",
-                  title: "CEO & Co-Founder",
-                  quote: "As a mother of two, I spent months agonizing over school admissions. I realized parents needed a compass, not just a directory. TAWANEDUQ is the tool I wished I had.",
-                  gradient: "from-blue-500 to-blue-700",
-                  ring: "ring-blue-200",
-                  textGrad: "from-blue-700 to-blue-500",
-                },
-                {
-                  initials: "MA",
-                  name: "Mahek Arora",
-                  title: "Co-Founder & CTO",
-                  quote: "We use technology not to replace human intuition, but to empower it with data. Our AI helps parents see the paths they might have missed.",
-                  gradient: "from-teal-500 to-green-600",
-                  ring: "ring-teal-200",
-                  textGrad: "from-teal-600 to-green-600",
-                },
-              ].map((person, i) => (
-                <FadeUp key={i} delay={i * 0.15}>
-                  <div className="flex flex-col items-center text-center group">
-                    <div className={`w-44 h-44 rounded-full bg-gradient-to-br ${person.gradient} flex items-center justify-center text-5xl font-display font-semibold italic text-white shadow-2xl ring-4 ${person.ring} mb-8 group-hover:scale-105 transition-transform duration-300`}>
-                      {person.initials}
+                { title: "Discover Potential",   desc: "Our engaging assessments uncover innate strengths rather than test acquired knowledge.",                            color: "#00d4ff", glow: "glow-cyan" },
+                { title: "Map to the Future",    desc: "We translate your child's strengths into actionable professional inclinations and career paths.",                    color: "#00ff9d", glow: "glow-green" },
+                { title: "Curated Matching",     desc: "Schools recommended based on proven track records — backed by real parent reviews, not just prestige.",              color: "#b347ff", glow: "glow-purple" },
+              ].map((item, i) => (
+                <FadeUp key={i} delay={i * 0.12}>
+                  <div className="glass-card rounded-2xl p-6 h-full card-hover">
+                    <div
+                      className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold mb-5 ${item.glow}`}
+                      style={{ background: `${item.color}14`, color: item.color, border: `1px solid ${item.color}35` }}
+                    >
+                      ✦
                     </div>
-
-                    {/* Name with Cormorant Garamond — elegant serif */}
-                    <h3 className={`text-4xl font-display font-semibold italic bg-gradient-to-r ${person.textGrad} bg-clip-text text-transparent mb-2`}>
-                      {person.name}
-                    </h3>
-
-                    <p className="text-teal-600 font-bold text-xs tracking-widest uppercase mb-6">
-                      {person.title}
-                    </p>
-
-                    <blockquote className="text-slate-500 italic leading-relaxed max-w-sm text-base border-l-2 border-teal-300 pl-4 text-left">
-                      "{person.quote}"
-                    </blockquote>
+                    <h3 className="font-bold text-white mb-2">{item.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
                   </div>
                 </FadeUp>
               ))}
@@ -171,16 +112,73 @@ export default function About() {
           </div>
         </section>
 
-        {/* Contact */}
-        <section className="py-20 bg-gradient-to-r from-blue-700 via-blue-600 to-teal-600">
-          <FadeUp>
-            <div className="container px-4 mx-auto text-center">
-              <h2 className="text-3xl font-serif font-bold text-white mb-3">Get in Touch</h2>
-              <p className="text-blue-100 mb-6">Have questions? We're here to help.</p>
-              <p className="font-bold text-white text-lg">hello@tawaneduq.in</p>
-              <p className="font-bold text-white text-lg">+91 98765 43210</p>
+        {/* Leadership */}
+        <section className="py-24 bg-[#060d18] relative overflow-hidden">
+          <div className="grid-bg absolute inset-0 opacity-40" />
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute bottom-0 left-0 w-96 h-64 rounded-full bg-[rgba(179,71,255,0.05)] blur-3xl" />
+            <div className="absolute top-0 right-0 w-80 h-64 rounded-full bg-[rgba(0,212,255,0.05)] blur-3xl" />
+          </div>
+
+          <div className="container px-4 mx-auto max-w-4xl relative z-10">
+            <FadeUp>
+              <div className="text-center mb-16">
+                <span className="text-[#b347ff] font-semibold text-xs tracking-widest uppercase">The Team</span>
+                <h2 className="text-4xl font-serif font-bold mt-3 text-white">Our <span className="gradient-text">Leadership</span></h2>
+              </div>
+            </FadeUp>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {[
+                {
+                  initials: "NS", name: "Neha Sharma",  title: "CEO & Co-Founder",
+                  color: "#00d4ff", glow: "glow-cyan",
+                  quote: "As a mother of two, I spent months agonizing over school admissions. I realized parents needed a compass, not just a directory. TAWANEDUQ is the tool I wished I had.",
+                },
+                {
+                  initials: "MA", name: "Mahek Arora",  title: "Co-Founder & CTO",
+                  color: "#00ff9d", glow: "glow-green",
+                  quote: "We use technology not to replace human intuition, but to empower it with data. Our AI helps parents see the paths they might have missed.",
+                },
+              ].map((person, i) => (
+                <ScaleIn key={i} delay={i * 0.15}>
+                  <div className="flex flex-col items-center text-center group">
+                    <div
+                      className={`w-44 h-44 rounded-full flex items-center justify-center text-5xl font-display font-semibold italic mb-8 group-hover:scale-105 transition-transform duration-300 ${person.glow}`}
+                      style={{ background: `${person.color}12`, color: person.color, border: `2px solid ${person.color}30` }}
+                    >
+                      {person.initials}
+                    </div>
+
+                    <h3 className="text-4xl font-display font-semibold italic mb-2" style={{ color: person.color }}>
+                      {person.name}
+                    </h3>
+                    <p className="text-xs font-bold uppercase tracking-widest text-slate-600 mb-6">{person.title}</p>
+                    <blockquote className="text-slate-500 italic leading-relaxed max-w-sm text-sm pl-4 text-left" style={{ borderLeft: `2px solid ${person.color}40` }}>
+                      "{person.quote}"
+                    </blockquote>
+                  </div>
+                </ScaleIn>
+              ))}
             </div>
-          </FadeUp>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section className="py-20 bg-[#040b14] relative">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[200px] rounded-full bg-[rgba(0,212,255,0.05)] blur-3xl" />
+          </div>
+          <div className="container px-4 mx-auto text-center relative z-10">
+            <FadeUp>
+              <h2 className="text-3xl font-serif font-bold text-white mb-3">Get in <span className="gradient-text">Touch</span></h2>
+              <p className="text-slate-500 mb-8">Have questions? We're here to help.</p>
+              <div className="glass-card rounded-2xl inline-block px-12 py-8">
+                <p className="font-bold text-[#00d4ff] text-lg text-glow-cyan mb-2">hello@tawaneduq.in</p>
+                <p className="font-bold text-[#00ff9d] text-lg">+91 98765 43210</p>
+              </div>
+            </FadeUp>
+          </div>
         </section>
       </main>
 

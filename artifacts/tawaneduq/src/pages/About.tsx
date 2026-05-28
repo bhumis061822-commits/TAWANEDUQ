@@ -132,12 +132,12 @@ export default function About() {
               {[
                 {
                   name: "Neha Sharma",  title: "CEO & Co-Founder",
-                  color: "#00d4ff",
+                  color: "#b347ff",
                   quote: "I don't ask for permission — I build the table, set the rules, and make sure every child in India gets a seat.",
                 },
                 {
                   name: "Mahek Arora",  title: "Co-Founder & CTO",
-                  color: "#00ff9d",
+                  color: "#4d9fff",
                   quote: "I've rewritten this from zero more times than I can count — because adapting fast and working harder than anyone else is just how I operate.",
                 },
               ].map((person, i) => (

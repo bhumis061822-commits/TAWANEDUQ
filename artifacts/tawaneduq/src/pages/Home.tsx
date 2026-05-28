@@ -240,8 +240,8 @@ export default function Home() {
 
             <div className="flex flex-col items-center gap-2">
               {[
-                { name: "Neha Sharma", title: "CEO & Founder",     color: "#00d4ff" },
-                { name: "Mahek Arora", title: "Co-Founder & CTO",  color: "#00ff9d" },
+                { name: "Neha Sharma", title: "CEO & Founder",     color: "#b347ff" },
+                { name: "Mahek Arora", title: "Co-Founder & CTO",  color: "#4d9fff" },
               ].map((p, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <span className="text-lg font-display font-semibold italic" style={{ color: p.color }}>{p.name}</span>

@@ -245,10 +245,10 @@ export default function Home() {
               ].map((p, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>
                   <div className="flex flex-col items-center text-center">
-                    <h4 className="text-3xl font-display font-semibold italic mb-1" style={{ color: p.color }}>
+                    <h4 className="text-xl font-display font-semibold italic mb-0.5" style={{ color: p.color }}>
                       {p.name}
                     </h4>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{p.title}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-600">{p.title}</p>
                   </div>
                 </ScaleIn>
               ))}

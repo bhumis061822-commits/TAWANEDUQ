@@ -240,18 +240,15 @@ export default function Home() {
 
             <div className="flex flex-col md:flex-row justify-center gap-14 max-w-3xl mx-auto">
               {[
-                { name: "Neha Sharma",  title: "CEO & Founder",        color: "#00d4ff", glow: "glow-cyan",   quote: "I don't ask for permission — I build the table, set the rules, and make sure every child in India gets a seat." },
-                { name: "Mahek Arora",  title: "Co-Founder & CTO",     color: "#00ff9d", glow: "glow-green",  quote: "I've rewritten this from zero more times than I can count — because adapting fast and working harder than anyone else is just how I operate." },
+                { name: "Neha Sharma", title: "CEO & Founder",     color: "#00d4ff" },
+                { name: "Mahek Arora", title: "Co-Founder & CTO",  color: "#00ff9d" },
               ].map((p, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>
-                  <div className="flex flex-col items-center text-center group">
+                  <div className="flex flex-col items-center text-center">
                     <h4 className="text-3xl font-display font-semibold italic mb-1" style={{ color: p.color }}>
                       {p.name}
                     </h4>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-5">{p.title}</p>
-                    <p className="text-slate-400 text-sm italic max-w-xs leading-relaxed border-l-2 pl-4 text-left" style={{ borderColor: `${p.color}50` }}>
-                      "{p.quote}"
-                    </p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{p.title}</p>
                   </div>
                 </ScaleIn>
               ))}

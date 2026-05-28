@@ -7,14 +7,14 @@ export function Navbar() {
   const [location] = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[rgba(0,212,255,0.12)] bg-[rgba(6,13,24,0.85)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-[#ebebeb] bg-white/90 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/">
           <div className="flex items-center gap-2.5 cursor-pointer group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#00ff9d] flex items-center justify-center text-[#060d18] font-bold text-lg shadow-md glow-cyan group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-[#0a0a0a] flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
               T
             </div>
-            <span className="text-xl font-bold font-serif tracking-tight gradient-text">
+            <span className="text-xl font-bold font-serif tracking-tight text-[#0a0a0a]">
               TAWANEDUQ
             </span>
           </div>
@@ -30,12 +30,12 @@ export function Navbar() {
             <Link key={href} href={href}>
               <span className={`text-sm font-semibold transition-all cursor-pointer relative ${
                 location === href
-                  ? "text-[#00d4ff] text-glow-cyan"
-                  : "text-slate-400 hover:text-[#00d4ff]"
+                  ? "text-[#3b82f6]"
+                  : "text-[#555] hover:text-[#0a0a0a]"
               }`}>
                 {label}
                 {location === href && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-[#00d4ff] to-[#00ff9d] rounded-full glow-cyan" />
+                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#3b82f6] rounded-full" />
                 )}
               </span>
             </Link>
@@ -45,33 +45,33 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
             <>
-              <span className="text-sm text-slate-400 hidden sm:inline-block font-medium">
+              <span className="text-sm text-[#888] hidden sm:inline-block font-medium">
                 Hello, {user?.name}
               </span>
               <Button
                 variant="outline"
                 onClick={logout}
-                className="border-[rgba(0,212,255,0.3)] text-[#00d4ff] bg-transparent hover:bg-[rgba(0,212,255,0.08)] text-sm"
+                className="border-[#ddd] text-[#444] bg-transparent hover:bg-[#f5f5f5] text-sm"
               >
                 Log Out
               </Button>
               <Link href="/test">
-                <Button className="btn-neon text-sm h-9 px-5 rounded-lg">
+                <button className="btn-primary text-sm h-9 px-5 rounded-lg">
                   Take AI Test
-                </Button>
+                </button>
               </Link>
             </>
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" className="hidden sm:inline-flex text-[#00d4ff] hover:bg-[rgba(0,212,255,0.08)] text-sm">
+                <Button variant="ghost" className="hidden sm:inline-flex text-[#444] hover:bg-[#f5f5f5] text-sm">
                   Log In
                 </Button>
               </Link>
               <Link href="/register">
-                <Button className="btn-neon text-sm h-9 px-5 rounded-lg">
+                <button className="btn-primary text-sm h-9 px-5 rounded-lg">
                   Get Started
-                </Button>
+                </button>
               </Link>
             </>
           )}

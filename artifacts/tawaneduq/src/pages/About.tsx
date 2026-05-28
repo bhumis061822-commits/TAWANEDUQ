@@ -131,30 +131,25 @@ export default function About() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               {[
                 {
-                  initials: "NS", name: "Neha Sharma",  title: "CEO & Co-Founder",
-                  color: "#00d4ff", glow: "glow-cyan",
-                  quote: "As a mother of two, I spent months agonizing over school admissions. I realized parents needed a compass, not just a directory. TAWANEDUQ is the tool I wished I had.",
+                  name: "Neha Sharma",  title: "CEO & Co-Founder",
+                  color: "#00d4ff",
+                  quote: "I walked away from a six-figure salary and stable life because I believed parents in India deserved better than guesswork. I've rebuilt this vision from scratch more times than I can count — each setback only sharpened the purpose. Adapting is not weakness. It is the only honest response to a world that doesn't wait.",
                 },
                 {
-                  initials: "MA", name: "Mahek Arora",  title: "Co-Founder & CTO",
-                  color: "#00ff9d", glow: "glow-green",
-                  quote: "We use technology not to replace human intuition, but to empower it with data. Our AI helps parents see the paths they might have missed.",
+                  name: "Mahek Arora",  title: "Co-Founder & CTO",
+                  color: "#00ff9d",
+                  quote: "Building the right technology means being willing to throw away everything you've built when it's not good enough. I've done that three times. I've missed birthdays, skipped sleep, and questioned everything — and I'd do it all again. Because the day a parent finds the right school for their child because of what we built, every sacrifice becomes small.",
                 },
               ].map((person, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>
-                  <div className="flex flex-col items-center text-center group">
-                    <div
-                      className={`w-44 h-44 rounded-full flex items-center justify-center text-5xl font-display font-semibold italic mb-8 group-hover:scale-105 transition-transform duration-300 ${person.glow}`}
-                      style={{ background: `${person.color}12`, color: person.color, border: `2px solid ${person.color}30` }}
-                    >
-                      {person.initials}
+                  <div className="flex flex-col items-start text-left group">
+                    <div className="mb-3 pl-4" style={{ borderLeft: `3px solid ${person.color}60` }}>
+                      <h3 className="text-4xl font-display font-semibold italic" style={{ color: person.color }}>
+                        {person.name}
+                      </h3>
+                      <p className="text-xs font-bold uppercase tracking-widest text-slate-600 mt-1">{person.title}</p>
                     </div>
-
-                    <h3 className="text-4xl font-display font-semibold italic mb-2" style={{ color: person.color }}>
-                      {person.name}
-                    </h3>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-600 mb-6">{person.title}</p>
-                    <blockquote className="text-slate-500 italic leading-relaxed max-w-sm text-sm pl-4 text-left" style={{ borderLeft: `2px solid ${person.color}40` }}>
+                    <blockquote className="text-slate-400 italic leading-relaxed text-sm pl-4 mt-2">
                       "{person.quote}"
                     </blockquote>
                   </div>

@@ -240,22 +240,16 @@ export default function Home() {
 
             <div className="flex flex-col md:flex-row justify-center gap-14 max-w-3xl mx-auto">
               {[
-                { initials: "NS", name: "Neha Sharma",  title: "CEO & Founder",        color: "#00d4ff", glow: "glow-cyan",   quote: "As a mother of two, I realized parents needed a compass, not just a directory." },
-                { initials: "MA", name: "Mahek Arora",  title: "Co-Founder & CTO",     color: "#00ff9d", glow: "glow-green",  quote: "Technology should empower human intuition, not replace it." },
+                { name: "Neha Sharma",  title: "CEO & Founder",        color: "#00d4ff", glow: "glow-cyan",   quote: "I gave up a stable career, countless nights with my family, and years of comfort — because I knew India's parents deserved something better. Adapting every day to a broken system taught me that sacrifice is not a cost, it's a strategy." },
+                { name: "Mahek Arora",  title: "Co-Founder & CTO",     color: "#00ff9d", glow: "glow-green",  quote: "Every version of this platform I've rebuilt from scratch. I've lost sleep, missed milestones, and pivoted when it hurt most — because the right answer matters more than the easy one. Resilience isn't a trait, it's a daily choice." },
               ].map((p, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>
                   <div className="flex flex-col items-center text-center group">
-                    <div
-                      className={`w-36 h-36 rounded-full flex items-center justify-center text-5xl font-display font-semibold italic mb-6 ${p.glow} group-hover:scale-105 transition-transform duration-300`}
-                      style={{ background: `${p.color}14`, color: p.color, border: `2px solid ${p.color}35` }}
-                    >
-                      {p.initials}
-                    </div>
                     <h4 className="text-3xl font-display font-semibold italic mb-1" style={{ color: p.color }}>
                       {p.name}
                     </h4>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">{p.title}</p>
-                    <p className="text-slate-500 text-sm italic max-w-xs leading-relaxed border-l-2 pl-4 text-left" style={{ borderColor: `${p.color}50` }}>
+                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-5">{p.title}</p>
+                    <p className="text-slate-400 text-sm italic max-w-xs leading-relaxed border-l-2 pl-4 text-left" style={{ borderColor: `${p.color}50` }}>
                       "{p.quote}"
                     </p>
                   </div>

@@ -44,40 +44,37 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ─── Dark neon theme ─── */
+/* ─── White / clean theme ─── */
 :root {
-  --background: 216 90% 4%;
-  --foreground: 210 20% 94%;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 5%;
 
-  --card: 216 80% 7%;
-  --card-foreground: 210 20% 94%;
-  --card-border: 216 60% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 5%;
+  --card-border: 0 0% 90%;
 
-  --popover: 216 80% 7%;
-  --popover-foreground: 210 20% 94%;
-  --popover-border: 216 60% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 5%;
+  --popover-border: 0 0% 90%;
 
-  /* Electric cyan */
-  --primary: 192 100% 50%;
-  --primary-foreground: 216 90% 5%;
+  --primary: 0 0% 5%;
+  --primary-foreground: 0 0% 100%;
 
-  /* Neon green */
-  --secondary: 150 100% 50%;
-  --secondary-foreground: 216 90% 5%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 5%;
 
-  --muted: 216 60% 11%;
-  --muted-foreground: 216 20% 55%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 44%;
 
-  /* Electric purple */
-  --accent: 275 85% 62%;
-  --accent-foreground: 0 0% 100%;
+  --accent: 0 0% 93%;
+  --accent-foreground: 0 0% 5%;
 
-  --destructive: 0 80% 55%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 216 55% 16%;
-  --input: 216 60% 11%;
-  --ring: 192 100% 50%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 0% 5%;
 
   --radius: 0.625rem;
 }
@@ -88,25 +85,11 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background-color: #060d18;
+    background-color: #ffffff;
   }
 }
 
-/* ─── Animated grid background ─── */
-@keyframes gridPulse {
-  0%, 100% { opacity: 0.03; }
-  50%       { opacity: 0.07; }
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  animation: gridPulse 6s ease-in-out infinite;
-}
-
-/* ─── Hero gradient (dark) ─── */
+/* ─── Animated hero background ─── */
 @keyframes gradientShift {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -114,26 +97,25 @@
 }
 
 .gradient-hero {
-  background: linear-gradient(
-    135deg,
-    #060d18 0%,
-    #071220 20%,
-    #080f24 40%,
-    #060d1a 60%,
-    #071422 80%,
-    #060d18 100%
-  );
+  background: linear-gradient(135deg, #ffffff 0%, #fdf4ff 25%, #eff6ff 50%, #fff7ed 75%, #fdf2f8 100%);
   background-size: 400% 400%;
-  animation: gradientShift 14s ease infinite;
+  animation: gradientShift 12s ease infinite;
 }
 
-/* ─── Neon glowing bubbles ─── */
+/* ─── Subtle grid ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Colorful floating bubbles ─── */
 @keyframes floatUp {
-  0%   { transform: translateY(0)   scale(1);   opacity: 0.8; }
-  50%  {                                         opacity: 0.45; }
+  0%   { transform: translateY(0) scale(1);     opacity: 0.7; }
+  50%  {                                          opacity: 0.4; }
   100% { transform: translateY(-115vh) scale(1.4); opacity: 0; }
 }
-
 @keyframes sway {
   0%   { transform: translateX(0); }
   33%  { transform: translateX(20px); }
@@ -148,99 +130,133 @@
   animation: floatUp linear infinite, sway ease-in-out infinite;
 }
 
-/* cyan glow bubbles */
-.bubble-1  { width: 72px;  height: 72px;  left: 7%;   bottom: -120px; animation-duration: 14s,  6s;  animation-delay: 0s,   0s;   background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.35), transparent 70%); box-shadow: 0 0 18px rgba(0,212,255,0.4),  inset 0 0 12px rgba(0,212,255,0.2); }
-.bubble-2  { width: 44px;  height: 44px;  left: 19%;  bottom: -120px; animation-duration: 18s,  8s;  animation-delay: 2s,   1s;   background: radial-gradient(circle at 35% 35%, rgba(0,255,157,0.30), transparent 70%); box-shadow: 0 0 14px rgba(0,255,157,0.35), inset 0 0 8px  rgba(0,255,157,0.18); }
-.bubble-3  { width: 100px; height: 100px; left: 34%;  bottom: -120px; animation-duration: 20s,  7s;  animation-delay: 1s,   2s;   background: radial-gradient(circle at 35% 35%, rgba(179,71,255,0.28), transparent 70%); box-shadow: 0 0 22px rgba(179,71,255,0.4), inset 0 0 14px rgba(179,71,255,0.2); }
-.bubble-4  { width: 30px;  height: 30px;  left: 53%;  bottom: -120px; animation-duration: 12s,  5s;  animation-delay: 3s,   0.5s; background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.40), transparent 70%); box-shadow: 0 0 12px rgba(0,212,255,0.5),  inset 0 0 6px  rgba(0,212,255,0.3); }
-.bubble-5  { width: 60px;  height: 60px;  left: 68%;  bottom: -120px; animation-duration: 16s,  9s;  animation-delay: 0.5s, 3s;   background: radial-gradient(circle at 35% 35%, rgba(0,255,157,0.32), transparent 70%); box-shadow: 0 0 16px rgba(0,255,157,0.40), inset 0 0 10px rgba(0,255,157,0.2); }
-.bubble-6  { width: 85px;  height: 85px;  left: 81%;  bottom: -120px; animation-duration: 22s,  6s;  animation-delay: 4s,   1.5s; background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.25), transparent 70%); box-shadow: 0 0 20px rgba(0,212,255,0.35), inset 0 0 12px rgba(0,212,255,0.15); }
-.bubble-7  { width: 40px;  height: 40px;  left: 91%;  bottom: -120px; animation-duration: 13s, 10s;  animation-delay: 1.5s, 2.5s; background: radial-gradient(circle at 35% 35%, rgba(179,71,255,0.35), transparent 70%); box-shadow: 0 0 14px rgba(179,71,255,0.45),inset 0 0 8px  rgba(179,71,255,0.2); }
-.bubble-8  { width: 65px;  height: 65px;  left: 26%;  bottom: -120px; animation-duration: 17s,  7s;  animation-delay: 5s,   0s;   background: radial-gradient(circle at 35% 35%, rgba(0,255,157,0.28), transparent 70%); box-shadow: 0 0 16px rgba(0,255,157,0.35), inset 0 0 10px rgba(0,255,157,0.15); }
-.bubble-9  { width: 36px;  height: 36px;  left: 61%;  bottom: -120px; animation-duration: 15s,  8s;  animation-delay: 6s,   3.5s; background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.38), transparent 70%); box-shadow: 0 0 12px rgba(0,212,255,0.48), inset 0 0 6px  rgba(0,212,255,0.25); }
-.bubble-10 { width: 50px;  height: 50px;  left: 45%;  bottom: -120px; animation-duration: 19s,  6s;  animation-delay: 2.5s, 4s;   background: radial-gradient(circle at 35% 35%, rgba(179,71,255,0.30), transparent 70%); box-shadow: 0 0 16px rgba(179,71,255,0.38),inset 0 0 10px rgba(179,71,255,0.18); }
+.bubble-1  { width: 70px;  height: 70px;  left: 7%;   bottom: -120px; animation-duration: 14s, 6s;  animation-delay: 0s,   0s;   background: radial-gradient(circle at 35% 35%, rgba(236,72,153,0.35), transparent 70%); }
+.bubble-2  { width: 42px;  height: 42px;  left: 19%;  bottom: -120px; animation-duration: 18s, 8s;  animation-delay: 2s,   1s;   background: radial-gradient(circle at 35% 35%, rgba(59,130,246,0.35), transparent 70%); }
+.bubble-3  { width: 95px;  height: 95px;  left: 34%;  bottom: -120px; animation-duration: 20s, 7s;  animation-delay: 1s,   2s;   background: radial-gradient(circle at 35% 35%, rgba(245,158,11,0.30), transparent 70%); }
+.bubble-4  { width: 28px;  height: 28px;  left: 53%;  bottom: -120px; animation-duration: 12s, 5s;  animation-delay: 3s,   0.5s; background: radial-gradient(circle at 35% 35%, rgba(239,68,68,0.38), transparent 70%); }
+.bubble-5  { width: 58px;  height: 58px;  left: 68%;  bottom: -120px; animation-duration: 16s, 9s;  animation-delay: 0.5s, 3s;   background: radial-gradient(circle at 35% 35%, rgba(236,72,153,0.30), transparent 70%); }
+.bubble-6  { width: 80px;  height: 80px;  left: 81%;  bottom: -120px; animation-duration: 22s, 6s;  animation-delay: 4s,   1.5s; background: radial-gradient(circle at 35% 35%, rgba(59,130,246,0.28), transparent 70%); }
+.bubble-7  { width: 38px;  height: 38px;  left: 91%;  bottom: -120px; animation-duration: 13s, 10s; animation-delay: 1.5s, 2.5s; background: radial-gradient(circle at 35% 35%, rgba(245,158,11,0.35), transparent 70%); }
+.bubble-8  { width: 62px;  height: 62px;  left: 26%;  bottom: -120px; animation-duration: 17s, 7s;  animation-delay: 5s,   0s;   background: radial-gradient(circle at 35% 35%, rgba(239,68,68,0.28), transparent 70%); }
+.bubble-9  { width: 34px;  height: 34px;  left: 61%;  bottom: -120px; animation-duration: 15s, 8s;  animation-delay: 6s,   3.5s; background: radial-gradient(circle at 35% 35%, rgba(59,130,246,0.35), transparent 70%); }
+.bubble-10 { width: 48px;  height: 48px;  left: 45%;  bottom: -120px; animation-duration: 19s, 6s;  animation-delay: 2.5s, 4s;   background: radial-gradient(circle at 35% 35%, rgba(236,72,153,0.28), transparent 70%); }
 
 /* ─── Font utility ─── */
-.font-display {
-  font-family: "Cormorant Garamond", serif;
-}
+.font-display { font-family: "Cormorant Garamond", serif; }
 
-/* ─── Neon gradient text ─── */
+/* ─── Highlight colours ─── */
+.hl-red    { color: #ef4444; }
+.hl-blue   { color: #3b82f6; }
+.hl-yellow { color: #f59e0b; }
+.hl-pink   { color: #ec4899; }
+
+/* ─── Gradient text (colourful) ─── */
 .gradient-text {
-  background: linear-gradient(135deg, #00d4ff 0%, #00ff9d 60%, #b347ff 100%);
+  background: linear-gradient(135deg, #ec4899 0%, #3b82f6 50%, #f59e0b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.cyan-text {
-  background: linear-gradient(90deg, #00d4ff 0%, #00b4ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Neon glow utilities ─── */
-.glow-cyan  { box-shadow: 0 0 24px rgba(0,212,255,0.45),  0 0 60px rgba(0,212,255,0.15); }
-.glow-green { box-shadow: 0 0 24px rgba(0,255,157,0.40),  0 0 60px rgba(0,255,157,0.12); }
-.glow-purple{ box-shadow: 0 0 24px rgba(179,71,255,0.40), 0 0 60px rgba(179,71,255,0.12); }
-
-.text-glow-cyan {
-  text-shadow: 0 0 12px rgba(0,212,255,0.7), 0 0 30px rgba(0,212,255,0.3);
-}
-
-/* ─── Glass card (dark) ─── */
+/* ─── Card ─── */
 .glass-card {
-  background: rgba(13, 25, 48, 0.75);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 212, 255, 0.12);
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
 }
 
-/* ─── Neon card hover ─── */
+/* ─── Card hover ─── */
 .card-hover {
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
 }
 .card-hover:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 20px 60px rgba(0,212,255,0.18), 0 0 30px rgba(0,212,255,0.08);
-  border-color: rgba(0,212,255,0.3) !important;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.1);
 }
 
-/* ─── Neon button ─── */
-.btn-neon {
-  background: linear-gradient(135deg, #00d4ff, #00ff9d);
-  color: #060d18;
+/* ─── Primary button ─── */
+.btn-primary {
+  background: #0a0a0a;
+  color: #ffffff;
   font-weight: 700;
   border: none;
-  transition: box-shadow 0.25s ease, opacity 0.2s;
+  transition: opacity 0.2s, box-shadow 0.2s;
 }
-.btn-neon:hover {
-  box-shadow: 0 0 28px rgba(0,212,255,0.55), 0 0 60px rgba(0,255,157,0.2);
-  opacity: 0.92;
+.btn-primary:hover {
+  opacity: 0.88;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
 }
+
+/* ─── Outline button ─── */
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid #0a0a0a;
+  color: #0a0a0a;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-outline:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+/* ─── Input ─── */
+.clean-input {
+  background: #f9f9f9 !important;
+  border: 1px solid #e5e5e5 !important;
+  color: #0a0a0a !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.clean-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12) !important;
+  outline: none !important;
+}
+.clean-input::placeholder { color: #aaaaaa !important; }
+
+/* ─── Scroll reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Legacy aliases (keeps old classes working) ─── */
+.btn-neon {
+  background: #0a0a0a;
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+.btn-neon:hover { opacity: 0.88; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
 
 .btn-neon-outline {
   background: transparent;
-  border: 1.5px solid rgba(0,212,255,0.5);
-  color: #00d4ff;
+  border: 1.5px solid #0a0a0a;
+  color: #0a0a0a;
   font-weight: 600;
-  transition: box-shadow 0.25s ease, background 0.25s ease;
+  transition: background 0.2s;
 }
-.btn-neon-outline:hover {
-  background: rgba(0,212,255,0.08);
-  box-shadow: 0 0 20px rgba(0,212,255,0.3);
-}
+.btn-neon-outline:hover { background: rgba(0,0,0,0.05); }
 
-/* ─── Neon input ─── */
 .neon-input {
-  background: rgba(13, 25, 48, 0.8) !important;
-  border: 1px solid rgba(0,212,255,0.2) !important;
-  color: #e8f4ff !important;
+  background: #f9f9f9 !important;
+  border: 1px solid #e5e5e5 !important;
+  color: #0a0a0a !important;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .neon-input:focus {
-  border-color: rgba(0,212,255,0.55) !important;
-  box-shadow: 0 0 0 3px rgba(0,212,255,0.12) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12) !important;
   outline: none !important;
 }
-.neon-input::placeholder { color: rgba(150,180,220,0.45) !important; }
+.neon-input::placeholder { color: #aaaaaa !important; }
+
+.glow-cyan {}
+.glow-green {}
+.glow-purple {}
+.text-glow-cyan {}

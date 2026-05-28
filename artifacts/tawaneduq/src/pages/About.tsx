@@ -133,12 +133,12 @@ export default function About() {
                 {
                   name: "Neha Sharma",  title: "CEO & Co-Founder",
                   color: "#00d4ff",
-                  quote: "I walked away from a six-figure salary and stable life because I believed parents in India deserved better than guesswork. I've rebuilt this vision from scratch more times than I can count — each setback only sharpened the purpose. Adapting is not weakness. It is the only honest response to a world that doesn't wait.",
+                  quote: "I don't ask for permission — I build the table, set the rules, and make sure every child in India gets a seat.",
                 },
                 {
                   name: "Mahek Arora",  title: "Co-Founder & CTO",
                   color: "#00ff9d",
-                  quote: "Building the right technology means being willing to throw away everything you've built when it's not good enough. I've done that three times. I've missed birthdays, skipped sleep, and questioned everything — and I'd do it all again. Because the day a parent finds the right school for their child because of what we built, every sacrifice becomes small.",
+                  quote: "I've rewritten this from zero more times than I can count — because adapting fast and working harder than anyone else is just how I operate.",
                 },
               ].map((person, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>

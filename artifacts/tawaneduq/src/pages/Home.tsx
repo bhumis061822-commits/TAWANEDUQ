@@ -240,8 +240,8 @@ export default function Home() {
 
             <div className="flex flex-col md:flex-row justify-center gap-14 max-w-3xl mx-auto">
               {[
-                { name: "Neha Sharma",  title: "CEO & Founder",        color: "#00d4ff", glow: "glow-cyan",   quote: "I gave up a stable career, countless nights with my family, and years of comfort — because I knew India's parents deserved something better. Adapting every day to a broken system taught me that sacrifice is not a cost, it's a strategy." },
-                { name: "Mahek Arora",  title: "Co-Founder & CTO",     color: "#00ff9d", glow: "glow-green",  quote: "Every version of this platform I've rebuilt from scratch. I've lost sleep, missed milestones, and pivoted when it hurt most — because the right answer matters more than the easy one. Resilience isn't a trait, it's a daily choice." },
+                { name: "Neha Sharma",  title: "CEO & Founder",        color: "#00d4ff", glow: "glow-cyan",   quote: "I don't ask for permission — I build the table, set the rules, and make sure every child in India gets a seat." },
+                { name: "Mahek Arora",  title: "Co-Founder & CTO",     color: "#00ff9d", glow: "glow-green",  quote: "I've rewritten this from zero more times than I can count — because adapting fast and working harder than anyone else is just how I operate." },
               ].map((p, i) => (
                 <ScaleIn key={i} delay={i * 0.15}>
                   <div className="flex flex-col items-center text-center group">

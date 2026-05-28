@@ -149,7 +149,7 @@ export default function About() {
                       </h3>
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-600 mt-1">{person.title}</p>
                     </div>
-                    <blockquote className="text-slate-400 italic leading-relaxed text-sm pl-4 mt-2">
+                    <blockquote className="text-slate-500 italic text-xs pl-4 mt-2">
                       "{person.quote}"
                     </blockquote>
                   </div>

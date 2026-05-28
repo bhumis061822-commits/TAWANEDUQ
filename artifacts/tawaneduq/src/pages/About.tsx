@@ -160,17 +160,54 @@ export default function About() {
         </section>
 
         {/* Contact */}
-        <section className="py-20 bg-[#040b14] relative">
+        <section className="py-20 bg-[#040b14] relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[200px] rounded-full bg-[rgba(0,212,255,0.05)] blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full bg-[rgba(179,71,255,0.04)] blur-3xl" />
           </div>
           <div className="container px-4 mx-auto text-center relative z-10">
             <FadeUp>
-              <h2 className="text-3xl font-serif font-bold text-white mb-3">Get in <span className="gradient-text">Touch</span></h2>
-              <p className="text-slate-500 mb-8">Have questions? We're here to help.</p>
-              <div className="glass-card rounded-2xl inline-block px-12 py-8">
-                <p className="font-bold text-[#00d4ff] text-lg text-glow-cyan mb-2">hello@tawaneduq.in</p>
-                <p className="font-bold text-[#00ff9d] text-lg">+91 98765 43210</p>
+              <h2 className="text-3xl font-serif font-bold text-white mb-2">Get in Touch</h2>
+              <p className="text-slate-500 mb-10 text-sm">Have questions? We're here to help.</p>
+
+              <div className="glass-card rounded-2xl inline-flex flex-col sm:flex-row gap-0 overflow-hidden">
+                {/* Email */}
+                <motion.div
+                  className="flex flex-col items-center px-10 py-8 group cursor-pointer"
+                  whileHover={{ backgroundColor: "rgba(179,71,255,0.08)" }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <motion.p
+                    className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-2"
+                  >
+                    Email
+                  </motion.p>
+                  <motion.p
+                    className="font-semibold text-white text-base"
+                    animate={{ textShadow: ["0 0 0px #b347ff", "0 0 12px #b347ff", "0 0 0px #b347ff"] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    tawaneduq@gmail.com
+                  </motion.p>
+                </motion.div>
+
+                {/* Divider */}
+                <div className="w-px bg-[rgba(255,255,255,0.06)] self-stretch hidden sm:block" />
+
+                {/* Phone */}
+                <motion.div
+                  className="flex flex-col items-center px-10 py-8 group cursor-pointer"
+                  whileHover={{ backgroundColor: "rgba(77,159,255,0.08)" }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-2">Phone</p>
+                  <motion.p
+                    className="font-semibold text-white text-base"
+                    animate={{ textShadow: ["0 0 0px #4d9fff", "0 0 12px #4d9fff", "0 0 0px #4d9fff"] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+                  >
+                    +91 70416 28441
+                  </motion.p>
+                </motion.div>
               </div>
             </FadeUp>
           </div>

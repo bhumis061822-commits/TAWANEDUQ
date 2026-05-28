@@ -1,22 +1,37 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: TAWANEDUQ API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: students
+    description: Student management
+  - name: tests
+    description: AI-powered grade tests
+  - name: schools
+    description: School listings and matching
+  - name: reviews
+    description: Parent school reviews
+  - name: payments
+    description: Payment operations
+  - name: history
+    description: Interaction history
+  - name: dashboard
+    description: Dashboard summaries
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +39,390 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /students:
+    get:
+      operationId: listStudents
+      tags: [students]
+      summary: List students for current parent
+      responses:
+        "200":
+          description: Students list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+    post:
+      operationId: createStudent
+      tags: [students]
+      summary: Create a student profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+  /students/{id}:
+    get:
+      operationId: getStudent
+      tags: [students]
+      summary: Get a student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+  /tests/generate:
+    get:
+      operationId: generateTest
+      tags: [tests]
+      summary: Generate an AI test for a given grade
+      parameters:
+        - name: grade
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Generated test
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Test"
+
+  /tests/submit:
+    post:
+      operationId: submitTest
+      tags: [tests]
+      summary: Submit test answers and get AI profession suggestions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestSubmission"
+      responses:
+        "200":
+          description: Test result with profession suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TestResult"
+
+  /tests/{id}/result:
+    get:
+      operationId: getTestResult
+      tags: [tests]
+      summary: Get a test result by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Test result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TestResult"
+
+  /schools:
+    get:
+      operationId: listSchools
+      tags: [schools]
+      summary: List all subscribed schools
+      parameters:
+        - name: profession
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: city
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Schools list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/School"
+    post:
+      operationId: createSchool
+      tags: [schools]
+      summary: Register a school (school subscriber)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/School"
+
+  /schools/{id}:
+    get:
+      operationId: getSchool
+      tags: [schools]
+      summary: Get school details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: School
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/School"
+
+  /schools/match:
+    get:
+      operationId: matchSchools
+      tags: [schools]
+      summary: Get schools matching profession suggestions
+      parameters:
+        - name: professions
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Comma-separated list of professions
+        - name: testResultId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Matched schools
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolMatchResult"
+
+  /reviews:
+    get:
+      operationId: listReviews
+      tags: [reviews]
+      summary: List reviews (optionally filtered by school)
+      parameters:
+        - name: schoolId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Review"
+    post:
+      operationId: createReview
+      tags: [reviews]
+      summary: Create a review for a school
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+
+  /reviews/{id}:
+    delete:
+      operationId: deleteReview
+      tags: [reviews]
+      summary: Delete a review
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /payments/checkout:
+    post:
+      operationId: createPayment
+      tags: [payments]
+      summary: Create a ₹99 payment session for school access
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentInput"
+      responses:
+        "200":
+          description: Payment initiated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+
+  /payments/{id}:
+    get:
+      operationId: getPayment
+      tags: [payments]
+      summary: Get payment status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+
+  /history:
+    get:
+      operationId: listHistory
+      tags: [history]
+      summary: List interaction history (parent's own, or admin all)
+      responses:
+        "200":
+          description: History records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryRecord"
+
+  /history/stats:
+    get:
+      operationId: getHistoryStats
+      tags: [history]
+      summary: Aggregated stats on professions and school matches
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryStats"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Dashboard summary counts
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +430,344 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    RegisterInput:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [parent, school, admin]
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+
+    User:
+      type: object
+      required: [id, name, email, role, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [parent, school, admin]
+        createdAt:
+          type: string
+
+    StudentInput:
+      type: object
+      required: [name, grade]
+      properties:
+        name:
+          type: string
+        grade:
+          type: integer
+        age:
+          type: ["integer", "null"]
+
+    Student:
+      type: object
+      required: [id, name, grade, parentId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        grade:
+          type: integer
+        age:
+          type: ["integer", "null"]
+        parentId:
+          type: integer
+        createdAt:
+          type: string
+
+    Question:
+      type: object
+      required: [id, text, options]
+      properties:
+        id:
+          type: integer
+        text:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+
+    Test:
+      type: object
+      required: [id, grade, questions, createdAt]
+      properties:
+        id:
+          type: integer
+        grade:
+          type: integer
+        studentId:
+          type: ["integer", "null"]
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Question"
+        createdAt:
+          type: string
+
+    Answer:
+      type: object
+      required: [questionId, selectedOption]
+      properties:
+        questionId:
+          type: integer
+        selectedOption:
+          type: integer
+
+    TestSubmission:
+      type: object
+      required: [testId, answers]
+      properties:
+        testId:
+          type: integer
+        studentId:
+          type: ["integer", "null"]
+        answers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Answer"
+
+    ProfessionSuggestion:
+      type: object
+      required: [name, score, description]
+      properties:
+        name:
+          type: string
+        score:
+          type: number
+        description:
+          type: string
+
+    TestResult:
+      type: object
+      required: [id, testId, totalScore, professions, createdAt]
+      properties:
+        id:
+          type: integer
+        testId:
+          type: integer
+        studentId:
+          type: ["integer", "null"]
+        totalScore:
+          type: number
+        professions:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProfessionSuggestion"
+        createdAt:
+          type: string
+
+    SchoolInput:
+      type: object
+      required: [name, city, description, professions]
+      properties:
+        name:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        professions:
+          type: array
+          items:
+            type: string
+        website:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+
+    School:
+      type: object
+      required: [id, name, city, description, professions, averageRating, reviewCount, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        professions:
+          type: array
+          items:
+            type: string
+        website:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        averageRating:
+          type: number
+        reviewCount:
+          type: integer
+        createdAt:
+          type: string
+
+    SchoolMatchResult:
+      type: object
+      required: [professions, schools]
+      properties:
+        professions:
+          type: array
+          items:
+            type: string
+        schools:
+          type: array
+          items:
+            $ref: "#/components/schemas/School"
+        unlocked:
+          type: boolean
+
+    ReviewInput:
+      type: object
+      required: [schoolId, rating, comment]
+      properties:
+        schoolId:
+          type: integer
+        rating:
+          type: integer
+        comment:
+          type: string
+
+    Review:
+      type: object
+      required: [id, schoolId, parentName, rating, comment, createdAt]
+      properties:
+        id:
+          type: integer
+        schoolId:
+          type: integer
+        parentName:
+          type: string
+        rating:
+          type: integer
+        comment:
+          type: string
+        createdAt:
+          type: string
+
+    PaymentInput:
+      type: object
+      required: [testResultId]
+      properties:
+        testResultId:
+          type: integer
+
+    Payment:
+      type: object
+      required: [id, amount, currency, status, testResultId, createdAt]
+      properties:
+        id:
+          type: integer
+        amount:
+          type: number
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [pending, completed, failed]
+        testResultId:
+          type: integer
+        createdAt:
+          type: string
+
+    HistoryRecord:
+      type: object
+      required: [id, parentName, studentName, grade, professions, schoolsGenerated, createdAt]
+      properties:
+        id:
+          type: integer
+        parentName:
+          type: string
+        studentName:
+          type: string
+        grade:
+          type: integer
+        professions:
+          type: array
+          items:
+            type: string
+        schoolsGenerated:
+          type: integer
+        email:
+          type: string
+        createdAt:
+          type: string
+
+    ProfessionStat:
+      type: object
+      required: [profession, count]
+      properties:
+        profession:
+          type: string
+        count:
+          type: integer
+
+    HistoryStats:
+      type: object
+      required: [totalTests, totalSchoolsGenerated, professionBreakdown]
+      properties:
+        totalTests:
+          type: integer
+        totalSchoolsGenerated:
+          type: integer
+        professionBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProfessionStat"
+
+    DashboardSummary:
+      type: object
+      required: [totalStudents, totalTests, totalSchools, totalReviews, recentMatches]
+      properties:
+        totalStudents:
+          type: integer
+        totalTests:
+          type: integer
+        totalSchools:
+          type: integer
+        totalReviews:
+          type: integer
+        recentMatches:
+          type: integer

@@ -238,19 +238,15 @@ export default function Home() {
               </div>
             </FadeUp>
 
-            <div className="flex flex-col md:flex-row justify-center gap-14 max-w-3xl mx-auto">
+            <div className="flex flex-col items-center gap-2">
               {[
                 { name: "Neha Sharma", title: "CEO & Founder",     color: "#00d4ff" },
                 { name: "Mahek Arora", title: "Co-Founder & CTO",  color: "#00ff9d" },
               ].map((p, i) => (
-                <ScaleIn key={i} delay={i * 0.15}>
-                  <div className="flex flex-col items-center text-center">
-                    <h4 className="text-xl font-display font-semibold italic mb-0.5" style={{ color: p.color }}>
-                      {p.name}
-                    </h4>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-600">{p.title}</p>
-                  </div>
-                </ScaleIn>
+                <div key={i} className="flex items-center gap-3">
+                  <span className="text-lg font-display font-semibold italic" style={{ color: p.color }}>{p.name}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">{p.title}</span>
+                </div>
               ))}
             </div>
           </div>
